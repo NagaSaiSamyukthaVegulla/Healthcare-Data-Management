@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Patient Dashboard</h2>
+    <h3>Your Appointments:</h3>
+    <ul>
+        {% for appt in appointments %}
+            <li>{{ appt.date }} at {{ appt.time }} with Dr. {{ appt.doctor.user.username }} - Status: {{ appt.status }}
+                {% if appt.status == 'scheduled' %}
+                    | <a href="{% url 'cancel_appointment' appt.pk %}">Cancel</a>
+                {% endif %}
+                {% if appt.status == 'completed' and not appt.doctor.feedback_set.filter(patient=appt.patient, date=appt.date).exists %}
+                    | <a href="{% url 'leave_feedback' appt.pk %}">Leave Feedback</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No appointments yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Your Prescriptions:</h3>
+    <ul>
+        {% for pres in prescriptions %}
+            <li>{{ pres.medication }} - {{ pres.dosage }} (Doctor: {{ pres.doctor.user.username }})</li>
+        {% empty %}
+            <li>No prescriptions yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Your Billing Info:</h3>
+    <ul>
+        {% for bill in billings %}
+            <li>{{ bill.date }}: ${{ bill.amount }} (Appointment: {{ bill.appointment.date }} with Dr. {{ bill.appointment.doctor.user.username }})</li>
+        {% empty %}
+            <li>No billing records yet.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'book_appointment' %}">Book Appointment</a></p>
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+{% endblock %}

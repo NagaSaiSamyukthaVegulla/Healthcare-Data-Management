@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Availability</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Availability</button>
+</form>
+<h3>Your Available Slots:</h3>
+<ul>
+    {% for avail in availabilities %}
+        <li>{{ avail.available_date }}: {{ avail.start_time }} - {{ avail.end_time }}</li>
+    {% empty %}
+        <li>No availability set.</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a></p>
+{% endblock %} 

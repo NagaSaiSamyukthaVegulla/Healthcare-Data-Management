@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Prescription & Consultation Note</h2>
+<p>For Appointment with {{ patient.user.username }} on {{ appointment.date }} at {{ appointment.time }}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a></p>
+{% endblock %} 

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Register</h2>
+
+{% if user_form.errors %}
+    <ul style="color:red;">
+    {% for field in user_form %}
+        {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+        {% endfor %}
+    {% endfor %}
+    {% for error in user_form.non_field_errors %}
+        <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+{% if doctor_form.errors %}
+    <ul style="color:red;">
+    {% for field in doctor_form %}
+        {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+        {% endfor %}
+    {% endfor %}
+    {% for error in doctor_form.non_field_errors %}
+        <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+{% if patient_form.errors %}
+    <ul style="color:red;">
+    {% for field in patient_form %}
+        {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+        {% endfor %}
+    {% endfor %}
+    {% for error in patient_form.non_field_errors %}
+        <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+
+    <div id="doctor-fields" style="display: none;">
+        <h3>Doctor Details</h3>
+        {{ doctor_form.as_p }}
+    </div>
+
+    <div id="patient-fields" style="display: none;">
+        <h3>Patient Details</h3>
+        {{ patient_form.as_p }}
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+
+<script>
+    const roleSelect = document.querySelector('[name="role"]');
+    const doctorFields = document.getElementById('doctor-fields');
+    const patientFields = document.getElementById('patient-fields');
+
+    function toggleFields() {
+        const role = roleSelect.value;
+        doctorFields.style.display = (role === 'doctor') ? 'block' : 'none';
+        patientFields.style.display = (role === 'patient') ? 'block' : 'none';
+    }
+
+    roleSelect.addEventListener('change', toggleFields);
+    window.onload = toggleFields;  // Initialize on page load
+</script>
+{% endblock %}

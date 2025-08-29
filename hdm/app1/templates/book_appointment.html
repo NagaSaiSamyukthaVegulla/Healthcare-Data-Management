@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Appointment</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="doctor">Select Doctor:</label>
+    <select name="doctor" id="doctor" onchange="this.form.submit()">
+        <option value="">-- Select Doctor --</option>
+        {% for doc in doctors %}
+            <option value="{{ doc.pk }}" {% if selected_doctor and doc.pk == selected_doctor.pk %}selected{% endif %}>Dr. {{ doc.user.username }} ({{ doc.specialization }})</option>
+        {% endfor %}
+    </select>
+</form>
+{% if slots %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="doctor" value="{{ selected_doctor.pk }}">
+        <label for="slot">Select Slot:</label>
+        <select name="slot" id="slot">
+            {% for slot in slots %}
+                <option value="{{ slot.pk }}">{{ slot.available_date }}: {{ slot.start_time }} - {{ slot.end_time }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Book</button>
+    </form>
+{% endif %}
+<p><a href="{% url 'patient_dashboard' %}">Back to Dashboard</a></p>
+{% endblock %} 
